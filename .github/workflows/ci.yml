@@ -1,0 +1,37 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    env:
+      # torch is locked from the CUDA index; CI installs the CPU wheel instead and `uv run`
+      # must not sync the CUDA one back
+      UV_NO_SYNC: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv python install ${{ matrix.python }}
+      - run: uv sync --locked --python ${{ matrix.python }} --no-install-package torch
+      - run: uv pip install "torch>=2.8" --index-url https://download.pytorch.org/whl/cpu
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test "web/*.test.js"
+      - run: npx --yes prettier@3.3.3 --check "web/*.js"
+      - run: npx --yes -p typescript@5.6.3 tsc -p jsconfig.json

@@ -1,0 +1,15 @@
+{
+  "items": 3529,
+  "popular": 200,
+  "neighbors": 105870,
+  "neighbors_method": "ease",
+  "embedding_dim": 64,
+  "size_kb": {
+    "catalogue.json": 271,
+    "model.json": 1974,
+    "neighbors": 1169,
+    "embedding": 752,
+    "map": 42
+  },
+  "seconds": 13.8
+}

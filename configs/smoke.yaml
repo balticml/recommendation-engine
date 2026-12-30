@@ -1,0 +1,3 @@
+# One short fit of the default recipe, no search: checks the pipeline end to end in a minute.
+name: smoke
+epochs: 1

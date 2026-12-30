@@ -1,0 +1,6 @@
+# Plain co-occurrence, nothing tuned: cosine weighting, 20 neighbours per product.
+name: cooccurrence-cosine
+method: cooccurrence
+params:
+  neighbors: 20
+  weighting: cosine

@@ -1,0 +1,8 @@
+# "Customers who bought this also bought": item-item similarity over basket co-counts. The
+# weighting and the neighbour count are chosen on the validation split.
+name: cooccurrence
+method: cooccurrence
+search:
+  neighbors: [20, 50, 100]
+  weighting: [cosine, jaccard, asymmetric]
+  alpha: [0.5, 0.3, 0.7]

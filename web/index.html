@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommend widget: dev page</title>
+<style>
+  /* Stand-in for the website's style.css: its tokens and the page classes around the widget.
+     The widget's own rules are in recommend-widget.css, the file the website links too. */
+  :root{
+    --paper:#EEF2F3; --white:#FFFFFF; --ink:#111111; --text:#333333; --muted:#444444;
+    --sea:#1D5566; --deep:#0E2E38; --amber:#E3A22A; --hair:#2A5562; --mist:#C9D3D6;
+    /* sea-greys beside --mist (hairlines): --tint for highlighted text and quiet fills, --haze for
+       chart bars and the border of an undecided tag */
+    --tint:#DCE7EA; --haze:#B5C8CE;
+    /* fallbacks in order: macOS, Windows, Linux, generic */
+    --display:Jost,"IBM Plex Sans",Futura,"Century Gothic",system-ui,sans-serif;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  main{max-width:1120px;margin:0 auto;padding:48px 16px}
+  h1{margin:0 0 24px;font:500 28px var(--display)}
+  p.hint{font-size:14px;color:var(--muted)}
+  code{font-family:var(--mono);overflow-wrap:anywhere}
+  .panel{flex:999 1 520px;min-width:0;background:var(--white);padding:32px;display:flex;flex-direction:column;gap:20px}
+  @media (max-width:640px){.panel{padding:16px}}
+</style>
+<link rel="stylesheet" href="./recommend-widget.css">
+</head>
+<body>
+<main>
+  <h1>Recommend widget: dev page</h1>
+  <div class="panel" id="demo"></div>
+  <p class="hint">
+    Loads <code>../artifacts/shop/catalogue.json</code> and <code>model.json</code>: serve the repo root
+    (<code>python -m http.server 8000</code>) and open <code>/web/</code>.
+  </p>
+</main>
+<script type="module">
+  import { createRecommendWidget } from "./recommend-widget.js";
+  window.recommendWidget = createRecommendWidget(document.querySelector("#demo"), {
+    catalogueUrl: "../artifacts/shop/catalogue.json",
+    modelUrl: "../artifacts/shop/model.json",
+  });
+</script>
+</body>
+</html>

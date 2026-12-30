@@ -1,0 +1,4 @@
+# Same LLM, easier task: choose from the 100 best sellers not already in the basket.
+name: qwen2.5-7b-candidates
+model: qwen2.5:7b-instruct-q4_K_M
+candidates: 100

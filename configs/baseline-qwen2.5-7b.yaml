@@ -1,0 +1,4 @@
+# Open LLM, zero-shot: sees the basket's product names, answers with product names.
+name: qwen2.5-7b
+model: qwen2.5:7b-instruct-q4_K_M
+candidates: 0

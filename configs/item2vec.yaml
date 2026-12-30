@@ -1,0 +1,4 @@
+# The shipped item-embedding model: the recipe is chosen on the validation split (search: true),
+# then the model is refitted on every train basket. Everything else is the dataclass default.
+name: item2vec
+search: true
